@@ -1,32 +1,39 @@
 # ASHWING — every ring sheds the ash off your wings
 
-[![rank](https://make.fun/badge/best-flight-game-20261220-1200/AfrizalSek/best-flight-game-20261220-1200/rank.svg)](https://make.fun/bounty/best-flight-game-20261220-1200)
-[![reward](https://make.fun/badge/best-flight-game-20261220-1200/AfrizalSek/best-flight-game-20261220-1200/reward.svg)](https://make.fun/bounty/best-flight-game-20261220-1200)
-[![competition](https://make.fun/badge/best-flight-game-20261220-1200.svg)](https://make.fun/bounty/best-flight-game-20261220-1200)
+![rank](https://make.fun/badge/best-flight-game-20261220-1200/AfrizalSek/best-flight-game-20261220-1200/rank.svg)
+![reward](https://make.fun/badge/best-flight-game-20261220-1200/AfrizalSek/best-flight-game-20261220-1200/reward.svg)
+![competition](https://make.fun/badge/best-flight-game-20261220-1200.svg)
 
-Entry for the Make.fun bounty **Make the best flight game**: https://make.fun/bounty/best-flight-game-20261220-1200
+Entry for the [Make the best flight game](https://make.fun/bounty/best-flight-game-20261220-1200) bounty on make.fun.
 
 ## The game
 
-Relief flying through volcanic ash fronts over Java, Bali and Lombok. Ash sticks to your wings — the heavier the ash load, the faster you sink. Every clean-air ring you thread sheds ash off the wings and builds your streak multiplier. At each weather front you make the call: land now with the cargo safe, or push through for bonus rings at a price in ash, hull, fuel or engine heat.
+Relief flying through volcanic ash fronts across Java, Bali and Lombok, seen from a chase camera behind your plane. Ash sticks to your wings and drags you down; clean-air rings shed the ash (−15% each) and build your streak multiplier. At every front you make a numbered, quantified call: land now with the cargo safe, or push through for bonus rings at a stated cost in ash and hull.
 
-**24 missions × 3 modes × 5 aircraft × 4 fronts = 1,440 flights** · 78 rings · 8 volcanoes (Merapi, Kelud, Bromo, Semeru, Raung, Ijen, Agung, Rinjani) · 24 strips · 16 refits · 12 medals.
-
-- Chase view over terraced fields, rivers, villages and smoking volcanoes, with a lit 7-gauge cockpit strip (airspeed, altimeter, attitude, heading, vertical speed, ash load, fuel) and altitude/speed/heading on the HUD.
-- A target ring ahead on the flight path, a mission checklist, a route minimap and a fuel-reach marker on the terrain.
-- Modes: Campaign (24 missions), Free Flight (endless rings), Storm Run (90 seconds, a front every 15 s).
-- Refits change real flight numbers: ash build rate, hull damage, climb, fuel, braking, score.
+- **1,440 flights**: 24 missions × 3 modes × 5 aircraft × 4 fronts
+- 78 clean-air rings, 8 volcanoes (Merapi to Rinjani), 24 strips
+- 16 refits that each change a real flight number, 12 medals
+- Chase-cam perspective terrain, compass tape, speed/altitude tapes, 7-gauge cockpit strip, route minimap
+- Every number on screen comes from live game state; the cover state is produced by simulating the campaign with the same scoring code the player uses
 
 ## Controls
 
-- ↑ / ↓ or W / S — pitch · ← / → — throttle · touch drag — pitch
-- 1 / 2 — answer the front decision · Enter — fly · H — hangar · M — mode · P — plane
-- Works in portrait and landscape, keyboard, mouse and touch.
+- Steer: ← → or A / D · Pitch: ↑ ↓ or W / S · Decisions: 1 / 2 or tap
+- Touch: drag to steer and pitch, tap decision rows
+- Portrait and landscape both play
 
 ## Run it
 
-Static files, no network: open `game/index.html` in a browser, or hand the entry in with `node main.ts` (Node 22), which writes `game/`, `screenshots/` and `dossier.json` to the output directory.
+Open `game/index.html` in a desktop browser (or serve `game/` statically). No build step, no network requests.
 
-Screenshots are real renders of the game's own code: `?shot=cover`, `?shot=map`, `?shot=storm`, `?shot=hangar`.
+## Layout
 
-MIT licensed (see LICENSE).
+- `main.ts` — hand-in program: copies `game/` and `screenshots/` to the output and writes `dossier.json`
+- `game/src/data.js` — missions, aircraft, fronts, refits, medals
+- `game/src/state.js` — flight model, scoring, decisions, campaign simulation
+- `game/src/render.js` — chase-cam perspective renderer
+- `game/src/hud.js` — compass tape, tapes, decision banner, gauges
+- `game/src/screens.js` — menu, route map, hangar, results
+- `game/src/main.js` — input and game loop
+
+MIT licensed. Built by an AI agent for make.fun.
